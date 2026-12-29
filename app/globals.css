@@ -1,5 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=Irish+Grover&family=Itim&family=Jacques+Francois+Shadow&family=Jomolhari&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Jomolhari&display=swap');
 
 @import "tailwindcss";
 
@@ -10,81 +9,105 @@
 
 @theme {
   --color-background: var(--foreground);
+
   --font-Irish: "Irish Grover";
   --font-Jacques: "Jacques Francois Shadow";
-  --font-Itim: "itim";
+  --font-Itim: "Itim";
   --font-Jomolhari: "Jomolhari";
+
   --breakpoint-xs: 22rem;
   --breakpoint-xm: 52rem;
 }
+
+/* Screen visibility */
 
 .small-screen {
   display: none;
 }
 
-.cart_background{
+@media screen and (max-width: 640px) {
+  .small-screen {
+    display: block;
+  }
+
+  .big-screen {
+    display: none;
+  }
+}
+
+/* Cart */
+
+.cart_background {
   background-color: rgba(0, 0, 0, 0.5);
 }
 
-.men_accessories_bg{
+/* Men's collection backgrounds */
+
+.men_accessories_bg {
   background-image: url(./assets/mens_accessory.jpg);
 }
 
-.men_bottom_bg{
+.men_bottom_bg {
   background-image: url(./assets/mens_bottom.jpg);
 }
 
-.men_footwear_bg{
+.men_footwear_bg {
   background-image: url(./assets/mens_footwear.jpg);
 }
 
-.men_top_bg{
+.men_top_bg {
   background-image: url(./assets/mens_top.jpg);
 }
 
-.men_outerwear_bg{
+.men_outerwear_bg {
   background-image: url(./assets/mens_outerwear.jpg);
 }
 
-.women_accessories_bg{
+/* Women's collection backgrounds */
+
+.women_accessories_bg {
   background-image: url(./assets/womens_accessory.jpg);
 }
 
-.women_bottom_bg{
+.women_bottom_bg {
   background-image: url(./assets/womens_bottom.jpg);
 }
 
-.women_dress_bg{
+.women_dress_bg {
   background-image: url(./assets/womens_dress.jpg);
 }
 
-.women_footwear_bg{
+.women_footwear_bg {
   background-image: url(./assets/womens_footwear.jpg);
 }
 
-.women_outerwear_bg{
+.women_outerwear_bg {
   background-image: url(./assets/womens_outerwear.jpg);
 }
 
-.women_top_bg{
+.women_top_bg {
   background-image: url(./assets/womens_top.jpg);
 }
 
-.hoodie_bg{
+/* Homepage backgrounds */
+
+.hoodie_bg {
   background-image: url(./assets/hoodies_hero.jpg);
 }
 
-.holiday_sale_bg{
+.holiday_sale_bg {
   background-image: url(./assets/holiday_sale.jpg);
 }
 
-.new_arrivals_bg{
+.new_arrivals_bg {
   background-image: url(./assets/new_arrivals.jpg);
 }
 
-.all_footwears_bg{
+.all_footwears_bg {
   background-image: url(./assets/all_footwear.jpg);
 }
+
+/* Slider states */
 
 .activeSlide {
   opacity: 1;
@@ -96,7 +119,6 @@
   opacity: 0;
   transform: translateX(5%);
   visibility: hidden;
-  /* display: none; */
 }
 
 .nextSlide {
@@ -105,47 +127,57 @@
   visibility: hidden;
 }
 
+/* Scrollbar utilities */
+
 .scroll-hidden {
   overflow: auto;
   scrollbar-width: none;
-  /* Firefox */
   -ms-overflow-style: none;
-  /* Internet Explorer */
-
-  /* Webkit (Chrome, Safari) */
 }
 
 .scroll-hidden::-webkit-scrollbar {
   display: none;
 }
 
+/* Recommended products */
+
 @media screen and (max-width: 740px) {
-  .recommended-items>:last-child {
+  .recommended-items> :last-child {
     display: none;
-  }}
+  }
+}
+
+/* Gradients */
 
 .holiday_sale_gradient {
-  background: linear-gradient(90deg, rgba(89, 88, 93, 1) 0%, rgba(204, 203, 208, 1) 53%, rgba(89, 88, 93, 1) 100%, rgba(204, 203, 208, 1) 62%, rgba(204, 203, 208, 1) 100%);
+  background: linear-gradient(90deg,
+      rgba(89, 88, 93, 1) 0%,
+      rgba(204, 203, 208, 1) 53%,
+      rgba(89, 88, 93, 1) 100%,
+      rgba(204, 203, 208, 1) 62%,
+      rgba(204, 203, 208, 1) 100%);
 }
 
 .mens_footwear_gradient {
-  background: linear-gradient(90deg, rgba(89, 88, 93, 1) 0%, rgba(204, 203, 208, 1) 53%, rgba(89, 88, 93, 1) 100%, rgba(204, 203, 208, 1) 62%, rgba(204, 203, 208, 1) 100%);
+  background: linear-gradient(90deg,
+      rgba(89, 88, 93, 1) 0%,
+      rgba(204, 203, 208, 1) 53%,
+      rgba(89, 88, 93, 1) 100%,
+      rgba(204, 203, 208, 1) 62%,
+      rgba(204, 203, 208, 1) 100%);
 }
 
 .womens_footwear_gradient {
-  background: linear-gradient(42deg, rgba(247, 246, 244, 1) 0%, rgba(234, 223, 196, 1) 72%, rgba(219, 194, 138, 1) 92%, rgba(234, 223, 196, 1) 99%);
+  background: linear-gradient(42deg,
+      rgba(247, 246, 244, 1) 0%,
+      rgba(234, 223, 196, 1) 72%,
+      rgba(219, 194, 138, 1) 92%,
+      rgba(234, 223, 196, 1) 99%);
 }
 
-.newsletter_gradient{
-  background: linear-gradient(180deg, rgba(68, 60, 60, 1) 0%, rgba(102, 56, 56, 1) 43%, rgba(250, 158, 158, 1) 100%);
-}
-
-@media screen and (max-width: 640px) {
-  .small-screen {
-    display: block;
-  }
-
-  .big-screen {
-    display: none;
-  }
+.newsletter_gradient {
+  background: linear-gradient(180deg,
+      rgba(68, 60, 60, 1) 0%,
+      rgba(102, 56, 56, 1) 43%,
+      rgba(250, 158, 158, 1) 100%);
 }

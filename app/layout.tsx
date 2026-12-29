@@ -1,15 +1,18 @@
+
 import type { Metadata } from "next";
 import "./globals.css";
+
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import ShopContextProvider from "./context/ShopContext";
 import Cart from "./components/Cart";
 import Sidebar from "./components/Sidebar";
-import { ClientProvider } from '@/app/provider/clientProvider'
+
+import ShopContextProvider from "./context/ShopContext";
+import { ClientProvider } from "@/app/provider/clientProvider";
 
 export const metadata: Metadata = {
-  title: "Lumine",
-  description: "Lumine developed with next js",
+  title: "LUMINE",
+  description: "Discover fashion and explore the latest collections at LUMINE.",
 };
 
 export default function RootLayout({
@@ -20,14 +23,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <ShopContextProvider>
-        <body
-        className={`h-full w-full flex flex-col`}
-        >
+        <body className="min-h-screen w-full flex flex-col">
           <ClientProvider>
             <Navbar />
             <Cart />
             <Sidebar />
+
             {children}
+
             <Footer />
           </ClientProvider>
         </body>

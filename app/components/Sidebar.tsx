@@ -1,66 +1,141 @@
-"use client"
+
+"use client";
 
 import { useContext, useEffect, useRef } from "react";
 import { ShopContext } from "../context/ShopContext";
-import { X, LogIn, LogOut  } from "@deemlol/next-icons";
+import { X, LogIn, LogOut } from "@deemlol/next-icons";
 import Image from "next/image";
+import Link from "next/link";
+
 import Sidebar_search from "./sidebar/sidebar_search";
 import Sidebar_links from "./sidebar/sidebar_links";
 
 const Sidebar = () => {
- const { isSidebarOpen, closeSidebar, isLoggedIn, handleLogin, handleLogout } = useContext(ShopContext)!;
+  const {
+    isSidebarOpen,
+    closeSidebar,
+    isLoggedIn,
+    handleLogin,
+    handleLogout,
+  } = useContext(ShopContext)!;
 
- const sidebarRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
- const handleSidebarClose = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-   if (e.target === sidebarRef.current) {
-     closeSidebar();
-   }
- };
+  useEffect(() => {
+    if (!isSidebarOpen) return;
 
- useEffect(() => {
-  if (isSidebarOpen) {
+    const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement;
+
     document.body.style.overflow = "hidden";
-  } else {
-    document.body.style.overflow = "auto";
-  }
-  return () => {
-    document.body.style.overflow = "auto";
-  };
-}, [isSidebarOpen]);
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeSidebar();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    closeButtonRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus();
+      }
+    };
+  }, [isSidebarOpen, closeSidebar]);
 
   return (
-    <div 
-     ref={sidebarRef}
-     role="dialog"
-     aria-label="sidebar"
-     onClick={handleSidebarClose}
-     className={isSidebarOpen ? "fixed z-50 top-0 left-0 bg-transparent w-full translate-x-0 duration-500 ease-in-out h-full" : "fixed z-50 top-0 left-0 bg-transparent w-full -translate-x-full duration-500 ease-in-out h-full"}
+    <div
+      role="dialog"
+      aria-label="Mobile navigation"
+      aria-modal={isSidebarOpen}
+      aria-hidden={!isSidebarOpen}
+      className={`fixed inset-0 z-50 ${
+        isSidebarOpen
+          ? "pointer-events-auto"
+          : "pointer-events-none"
+      }`}
     >
-     <div className="w-[80%] pr-4 pl-4 bg-white h-full">
-      <div className="w-full flex justify-between mr-[30%] py-4 px-0">
-       <X 
-        size={24} 
-        color="#000" className="cursor-pointer" 
+      {/* Backdrop */}
+      <div
         onClick={closeSidebar}
-        role="button" 
-        aria-label="close sidebar"
-       />
-       <div className="">
-        <Image 
-          src='/logo.png'
-          alt="logo"
-          width={100}
-          height={20}
-        />
-       </div>
-       {isLoggedIn ? <LogOut size={24} color="#000" className="cursor-pointer" onClick={handleLogout} role="button" aria-label="logout" /> : <LogIn size={24} color="#000" className="cursor-pointer" onClick={handleLogin} role="button" aria-label="login"/>}
-      </div>
-      <Sidebar_search />
-      <Sidebar_links />
-     </div>
-    </div>
-  )
-}
+        aria-hidden="true"
+        className={`absolute inset-0 bg-black/45 transition-opacity duration-300 ease-in-out ${
+          isSidebarOpen ? "opacity-100" : "opacity-0"
+        }`}
+      />
 
-export default Sidebar
+      {/* Sidebar panel */}
+      <aside
+        className={`relative flex h-full w-[80%] max-w-sm flex-col overflow-y-auto bg-white px-4 shadow-xl transition-transform duration-300 ease-in-out ${
+          isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        {/* Header */}
+        <div className="flex w-full items-center justify-between border-b border-gray-100 py-4">
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={closeSidebar}
+            aria-label="Close sidebar"
+            className="flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-200 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          >
+            <X size={24} color="#000" />
+          </button>
+
+          <Link
+            href="/"
+            onClick={closeSidebar}
+            aria-label="Lumine homepage"
+            className="flex items-center"
+          >
+            <Image
+              src="/logo.png"
+              alt="Lumine"
+              width={100}
+              height={20}
+              priority
+            />
+          </Link>
+
+          {isLoggedIn ? (
+            <button
+              type="button"
+              onClick={handleLogout}
+              aria-label="Log out"
+              className="flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-200 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            >
+              <LogOut size={24} color="#000" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleLogin}
+              aria-label="Log in"
+              className="flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-200 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            >
+              <LogIn size={24} color="#000" />
+            </button>
+          )}
+        </div>
+
+        {/* Search */}
+        <div className="py-5">
+          <Sidebar_search />
+        </div>
+
+        {/* Navigation links */}
+        <div className="flex-1">
+          <Sidebar_links />
+        </div>
+      </aside>
+    </div>
+  );
+};
+
+export default Sidebar;
