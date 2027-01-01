@@ -1,41 +1,59 @@
-import { wixClientServer } from '@/app/lib/wixClientServer';
-import Item from '../item'
-import { Suspense } from 'react';
-import { products } from '@wix/stores';
- 
-const Now_in_sale = async() => {
-  const categoryId = process.env.NOW_IN_SALE_CATEGORY_ID!
-  
+
+import { wixClientServer } from "@/app/lib/wixClientServer";
+import Item from "../item";
+import { products } from "@wix/stores";
+import { Suspense } from "react";
+
+const Now_in_sale = async () => {
+  const categoryId = process.env.NOW_IN_SALE_CATEGORY_ID!;
   const wixClient = await wixClientServer();
+
   const res = await wixClient.products
-  .queryProducts()
-  .eq('collectionIds', categoryId)
-  .limit(6)
-  .find();
+    .queryProducts()
+    .eq("collectionIds", categoryId)
+    .limit(6)
+    .find();
 
   return (
-    <div className="w-full overflow-hidden mt-14 flex flex-col">
-     <h1 className="font-Irish text-xl md:text-2xl cursor-pointer">Now in Sale</h1>
-     <div className="grid w-full grid-cols-2 md:grid-cols-3 mt-4 gap-4">
-     {res.items.map((product:products.Product)=>{
-        const images = product.media?.items?.map(item => item.image?.url || "");
-        
-        return (
-          <Suspense fallback={'loading'} key={product._id}>
-            <Item
-              product={product}
-              id={product._id!}
-              name={product.name || ""}
-              image={images!}
-              price={product.priceData?.price || 0}
-              slug={product.slug!}
-            />
-          </Suspense>
-        )
-      })}
-     </div>
-    </div>
-  )
-}
+    <section className="mt-14 flex w-full flex-col overflow-hidden">
+      <h2 className="font-Irish text-xl md:text-2xl">
+        Now in Sale
+      </h2>
 
-export default Now_in_sale
+      {res.items.length > 0 ? (
+        <div className="mt-4 grid w-full grid-cols-2 gap-4 md:grid-cols-3">
+          {res.items.map((product: products.Product) => {
+            const images =
+              product.media?.items
+                ?.map((item) => item.image?.url ?? "")
+                .filter(Boolean) ?? [];
+
+            return (
+              <Suspense
+                key={product._id}
+                fallback={
+                  <div className="aspect-square w-full animate-pulse rounded-md bg-gray-100" />
+                }
+              >
+                <Item
+                  product={product}
+                  id={product._id!}
+                  name={product.name || ""}
+                  image={images}
+                  price={product.priceData?.price || 0}
+                  slug={product.slug!}
+                />
+              </Suspense>
+            );
+          })}
+        </div>
+      ) : (
+        <p className="mt-6 text-center font-Itim text-base text-gray-500">
+          No sale items available at the moment.
+        </p>
+      )}
+    </section>
+  );
+};
+
+export default Now_in_sale;
